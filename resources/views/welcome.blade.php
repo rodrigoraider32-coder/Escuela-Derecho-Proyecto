@@ -3,397 +3,491 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Aulia | Generador de Horarios UNAM</title>
+    <title>FES Cuautitlán UNAM | Portal Académico Institucional</title>
 
-    <!-- Fuentes Bunny / Inter -->
+    <!-- Fuentes Bunny / Instrument Sans & Inter -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|inter:400,500,600,700,800" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|inter:400,500,600,700,800,900" rel="stylesheet" />
 
     <!-- Tailwind CSS / Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        @keyframes aulia-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes aulia-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-        @keyframes aulia-shadow { 0%, 100% { transform: scaleX(1); opacity: .25; } 50% { transform: scaleX(.8); opacity: .15; } }
-        @keyframes aulia-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-        @keyframes aulia-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
-
-        .rise { opacity: 0; animation: aulia-rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-        .d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .4s; } .d4 { animation-delay: .55s; }
-
-        .mascot-body   { animation: aulia-float 4s ease-in-out infinite; }
-        .mascot-shadow { transform-origin: 100px 238px; animation: aulia-shadow 4s ease-in-out infinite; }
-        .mascot-eyes   { transform-origin: 100px 118px; animation: aulia-blink 5s infinite; }
-        .mascot-arm    { transform-origin: 160px 150px; animation: aulia-wave 1.6s ease-in-out infinite; }
-
-        .btn-anim { transition: transform .2s ease, background-color .2s ease; }
-        .btn-anim:hover { transform: translateY(-2px); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Instrument Sans', 'Inter', sans-serif; }
 
         .tech-circuit-bg {
             background-color: #0b132b;
             background-image: 
-                radial-gradient(circle at 50% 50%, rgba(29, 63, 209, 0.25) 0%, transparent 60%),
-                linear-gradient(rgba(29, 63, 209, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(29, 63, 209, 0.1) 1px, transparent 1px);
-            background-size: 100% 100%, 40px 40px, 40px 40px;
+                radial-gradient(circle at 75% 45%, rgba(29, 63, 209, 0.35) 0%, transparent 55%),
+                linear-gradient(rgba(29, 63, 209, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(29, 63, 209, 0.12) 1px, transparent 1px);
+            background-size: 100% 100%, 42px 42px, 42px 42px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .rise { opacity: 1; animation: none; }
-            .mascot-body, .mascot-shadow, .mascot-eyes, .mascot-arm { animation: none; }
+        .slide-fade {
+            transition: opacity 0.45s ease-in-out;
         }
     </style>
 </head>
-<body class="min-h-screen bg-[#F4F7FC] text-[#0F1F5C] antialiased flex flex-col justify-between" style="font-family: 'Instrument Sans', 'Inter', sans-serif;">
+<body class="min-h-screen bg-[#F4F7FC] text-[#0F1F5C] antialiased flex flex-col justify-between overflow-x-hidden">
 
-    <!-- HEADER / NAVEGACIÓN -->
-    <header class="sticky top-0 z-40 w-full bg-[#0b132b]/95 backdrop-blur-md border-b border-blue-900/40 text-white shadow-lg">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-            <div class="flex items-center gap-8">
-                <a href="{{ url('/') }}" class="flex items-center gap-2 text-2xl font-black tracking-wider text-white">
-                    <span class="rounded-lg bg-[#1D3FD1] px-2.5 py-1 text-white shadow-md">AULIA</span>
-                    <span class="text-xs font-semibold tracking-widest text-amber-400 uppercase hidden sm:inline">UNAM</span>
-                </a>
+    <!-- HEADER INSTITUCIONAL (Estilo Barra Superior de Navegación) -->
+    <header class="sticky top-0 z-50 w-full bg-[#0b132b] border-b border-blue-900/50 text-white shadow-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
+            
+            <!-- Logo Institucional FES Cuautitlán -->
+            <a href="{{ url('/') }}" class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center justify-center rounded-lg bg-[#1D3FD1] px-3 py-1.5 border border-amber-400/40 shadow">
+                    <span class="text-xl sm:text-2xl font-black tracking-wider text-white">FESC</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-sm sm:text-base font-extrabold tracking-wide text-white uppercase">FES Cuautitlán</span>
+                    <span class="block text-[11px] font-bold tracking-widest text-amber-400 uppercase">UNAM · Campus 1 y 4</span>
+                </div>
+            </a>
 
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a href="#creador" class="hover:text-amber-400 transition">Armar Horario</a>
-                    <a href="#profesores" class="hover:text-amber-400 transition">Evaluar Maestros</a>
-                </nav>
-            </div>
+            <!-- Enlaces Centrales Estilo Portal Universitario -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-bold tracking-wider uppercase text-slate-200">
+                <a href="#oferta" class="hover:text-amber-400 transition py-2">Oferta Académica</a>
+                <a href="#conoce" class="hover:text-amber-400 transition py-2">Conoce la FESC</a>
+                <a href="#aspirantes" class="hover:text-amber-400 transition py-2">Aspirantes</a>
+                <a href="#campus" class="hover:text-amber-400 transition py-2">Nuestros Campus</a>
+                <a href="#comunidad" class="hover:text-amber-400 transition py-2">Comunidad UNAM</a>
+                <a href="#tramites" class="hover:text-amber-400 transition py-2">Trámites y Becas</a>
+            </nav>
 
-            <!-- RUTAS DE AUTENTICACIÓN DE LARAVEL -->
+            <!-- Rutas de Autenticación de Laravel -->
             @if (Route::has('login'))
-                <nav class="flex items-center gap-3 text-sm font-medium">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
                     @auth
                         <a href="{{ url('/dashboard') }}"
-                           class="btn-anim rounded-lg bg-[#1D3FD1] px-5 py-2.5 text-white shadow-md hover:bg-[#1631A8] font-semibold">
-                            Ir al Panel
+                           class="rounded-md bg-[#1D3FD1] px-4 py-2.5 text-white hover:bg-blue-700 transition shadow">
+                            Mi Portal
                         </a>
                     @else
                         <a href="{{ route('login') }}"
-                           class="btn-anim rounded-lg px-4 py-2.5 text-slate-200 hover:text-white hover:bg-white/10 font-semibold">
+                           class="rounded-md border border-white/25 px-3.5 py-2 text-white hover:bg-white/10 transition">
                             Iniciar sesión
                         </a>
 
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}"
-                               class="btn-anim rounded-lg bg-amber-400 px-5 py-2.5 font-bold text-blue-950 hover:bg-amber-300 shadow-md">
+                               class="rounded-md bg-amber-400 px-4 py-2 text-[#0b132b] hover:bg-amber-300 transition shadow">
                                 Registrarse
                             </a>
                         @endif
                     @endauth
-                </nav>
+                </div>
             @endif
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="tech-circuit-bg text-white py-12 lg:py-20 relative overflow-hidden">
-        <div class="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+    <!-- HERO BANNER CARRUSEL FULL-WIDTH (Inspirado en la estructura visual de la 2da foto) -->
+    <section class="relative w-full tech-circuit-bg text-white overflow-hidden">
+        
+        <!-- Contenedor Principal del Slide -->
+        <div class="mx-auto max-w-7xl px-6 lg:px-12 pt-10 pb-14 lg:py-16 min-h-[470px] flex items-center relative">
             
-            <!-- Texto Principal Hero -->
-            <div class="flex-1 text-center lg:text-left">
-                <span class="rise inline-block rounded-full bg-blue-900/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-amber-300 border border-amber-400/30 mb-4">
-                    Plataforma Académica UNAM
-                </span>
-                <h1 class="rise d1 text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
-                    Arma tu horario y elige a los <span class="text-amber-400">mejores profesores.</span>
-                </h1>
-                <p class="rise d2 mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300">
-                    Diseña tu tira de materias en minutos sin empalmes de horario y consulta las evaluaciones y opiniones reales de la comunidad universitaria.
-                </p>
+            <!-- Flecha Izquierda -->
+            <button onclick="prevSlide()" aria-label="Anterior"
+                    class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full text-white/60 hover:text-amber-400 hover:bg-white/10 transition absolute left-2 lg:left-3 z-20">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
 
-                @guest
-                    <div class="rise d3 mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}"
-                               class="btn-anim rounded-xl bg-amber-400 px-8 py-4 text-base font-bold text-blue-950 hover:bg-amber-300 shadow-lg shadow-amber-400/20">
-                                Empezar gratis
-                            </a>
-                        @endif
-                        <a href="#creador"
-                           class="btn-anim rounded-xl border-2 border-white/30 bg-white/5 px-8 py-4 text-base font-semibold text-white hover:bg-white/10 backdrop-blur-sm">
-                            Probar simulador
+            <!-- SLIDE 1 -->
+            <div id="slide-0" class="slide-item w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Columna Visual Izquierda (Tarjeta/Composición Académica) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl bg-[#13224f]">
+                        <div class="bg-gradient-to-br from-[#1D3FD1] via-[#13287e] to-[#0b132b] p-7 text-center relative">
+                            <span class="inline-block rounded-full bg-amber-400 text-[#0b132b] text-[11px] font-black uppercase tracking-widest px-3 py-1 mb-4">
+                                Excelencia UNAM
+                            </span>
+                            <!-- Emblema SVG Institucional -->
+                            <div class="mx-auto w-28 h-28 rounded-full bg-[#0b132b]/80 border-2 border-amber-400 flex flex-col items-center justify-center shadow-inner mb-4">
+                                <span class="text-2xl font-black text-amber-400 tracking-tight">UNAM</span>
+                                <span class="text-[10px] font-bold text-white tracking-widest uppercase">Cuautitlán</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Primera Facultad Multidisciplinaria</h3>
+                            <p class="text-xs text-blue-200 mt-1">Formando profesionales desde 1974 en el Estado de México</p>
+                        </div>
+                        <div class="bg-[#0b132b] px-5 py-3 flex items-center justify-between text-xs border-t border-blue-800/60">
+                            <span class="text-slate-300 font-semibold">Campo 1 · Campo 4 · Centro</span>
+                            <span class="text-amber-400 font-bold">17 Licenciaturas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Texto Derecho -->
+                <div class="lg:col-span-7 text-center lg:text-left lg:pl-4">
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black uppercase tracking-tight leading-[1.08] text-white">
+                        IMPULSA TU FUTURO EN LA <span class="text-amber-400">FES CUAUTITLÁN</span>
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Consulta nuestra oferta educativa, servicios escolares, programas de titulación, laboratorios especializados y vida universitaria en la UNAM.
+                    </p>
+
+                    <!-- Badges de Áreas Académicas (Equivalente a los sellos centrales de la 2da foto) -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-3.5 py-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="text-xs font-bold uppercase tracking-wide">Ingeniería y Tecnología</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-3.5 py-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                            <span class="text-xs font-bold uppercase tracking-wide">Ciencias Químico-Biológicas</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-3.5 py-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-xs font-bold uppercase tracking-wide">Ciencias Administrativas</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón Principal Blanco/Dorado -->
+                    <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#oferta"
+                           class="inline-block bg-white text-[#0b132b] hover:bg-amber-400 font-extrabold text-xs sm:text-sm uppercase tracking-widest px-10 py-3.5 rounded shadow-lg transition">
+                            Conoce más
+                        </a>
+                        <a href="#campus"
+                           class="inline-block border border-white/40 text-white hover:bg-white/10 font-bold text-xs sm:text-sm uppercase tracking-widest px-7 py-3.5 rounded transition">
+                            Explorar Campus
                         </a>
                     </div>
-                @endguest
+                </div>
             </div>
 
-            <!-- Mascota Aulia Animada -->
-            <div class="rise d4 w-52 sm:w-64 lg:w-80 shrink-0 flex justify-center" aria-hidden="true">
-                <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" class="w-full drop-shadow-2xl">
-                    <ellipse class="mascot-shadow" cx="100" cy="238" rx="48" ry="6" fill="#000" opacity="0.4" />
+            <!-- SLIDE 2 (Oculto por defecto, navegable con flechas/indicadores) -->
+            <div id="slide-1" class="slide-item hidden w-full grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm rounded-2xl overflow-hidden border-2 border-blue-400/50 shadow-2xl bg-[#13224f] p-7 text-center">
+                        <span class="inline-block rounded-full bg-[#1D3FD1] text-white text-[11px] font-black uppercase tracking-widest px-3 py-1 mb-4">
+                            Servicios Escolares
+                        </span>
+                        <h3 class="text-2xl font-black text-white mb-2">Sistema Integral Académico</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Acceso centralizado para alumnos, docentes y coordinaciones: consulta de grupos, seguimiento escolar, historial y trámites administrativos en línea.
+                        </p>
+                        <div class="mt-6 grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-[#0b132b] p-3 rounded-lg border border-blue-800/50">
+                                <span class="block text-amber-400 font-black text-lg">+15,000</span>
+                                <span class="text-[11px] text-slate-300">Estudiantes activos</span>
+                            </div>
+                            <div class="bg-[#0b132b] p-3 rounded-lg border border-blue-800/50">
+                                <span class="block text-amber-400 font-black text-lg">Posgrado</span>
+                                <span class="text-[11px] text-slate-300">Maestrías y Doctorados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                    <g class="mascot-body">
-                        <path d="M78 200 V224 M122 200 V224" stroke="#1D3FD1" stroke-width="8" stroke-linecap="round" />
-                        <ellipse cx="74" cy="226" rx="13" ry="6" fill="#0F1F5C" />
-                        <ellipse cx="126" cy="226" rx="13" ry="6" fill="#0F1F5C" />
+                <div class="lg:col-span-7 text-center lg:text-left lg:pl-4">
+                    <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.08] text-white">
+                        GESTIÓN ACADÉMICA Y <span class="text-amber-400">TRÁMITES EN LÍNEA</span>
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Inicia sesión con tu cuenta institucional para consultar tu tira de materias, calendarios de exámenes ordinarios y extraordinarios, y pagos de servicios.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+                        @if (Route::has('login'))
+                            <a href="{{ route('login') }}"
+                               class="inline-block bg-amber-400 text-[#0b132b] hover:bg-amber-300 font-extrabold text-xs sm:text-sm uppercase tracking-widest px-10 py-3.5 rounded shadow-lg transition">
+                                Ingresar al Sistema
+                            </a>
+                        @endif
+                        <a href="#tramites"
+                           class="inline-block bg-white text-[#0b132b] hover:bg-slate-200 font-extrabold text-xs sm:text-sm uppercase tracking-widest px-8 py-3.5 rounded shadow transition">
+                            Ver Requisitos
+                        </a>
+                    </div>
+                </div>
+            </div>
 
-                        <path d="M40 150 L22 170" stroke="#1D3FD1" stroke-width="8" stroke-linecap="round" />
-                        <path class="mascot-arm" d="M160 150 L180 126" stroke="#1D3FD1" stroke-width="8" stroke-linecap="round" />
-
-                        <rect x="150" y="36" width="14" height="164" rx="5" fill="#CFE0FF" />
-                        <rect x="38" y="28" width="122" height="176" rx="16" fill="#1D3FD1" />
-
-                        <g fill="#9EC1FF">
-                            <rect x="28" y="46" width="22" height="9" rx="4.5" />
-                            <rect x="28" y="72" width="22" height="9" rx="4.5" />
-                            <rect x="28" y="98" width="22" height="9" rx="4.5" />
-                            <rect x="28" y="124" width="22" height="9" rx="4.5" />
-                            <rect x="28" y="150" width="22" height="9" rx="4.5" />
-                            <rect x="28" y="176" width="22" height="9" rx="4.5" />
-                        </g>
-
-                        <rect x="66" y="46" width="76" height="28" rx="7" fill="#EAF2FF" />
-                        <text x="104" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#1D3FD1" font-family="Instrument Sans, sans-serif">Aulia</text>
-
-                        <g class="mascot-eyes">
-                            <circle cx="84" cy="118" r="10" fill="#fff" />
-                            <circle cx="120" cy="118" r="10" fill="#fff" />
-                            <circle cx="86" cy="119" r="4.5" fill="#0F1F5C" />
-                            <circle cx="122" cy="119" r="4.5" fill="#0F1F5C" />
-                        </g>
-
-                        <circle cx="70" cy="140" r="6" fill="#9EC1FF" />
-                        <circle cx="134" cy="140" r="6" fill="#9EC1FF" />
-                        <path d="M88 142 Q102 156 116 142" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                    </g>
+            <!-- Flecha Derecha -->
+            <button onclick="nextSlide()" aria-label="Siguiente"
+                    class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full text-white/60 hover:text-amber-400 hover:bg-white/10 transition absolute right-2 lg:right-3 z-20">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-            </div>
+            </button>
+        </div>
 
+        <!-- Indicadores del Carrusel (Barritas horizontales centradas) -->
+        <div class="flex justify-center items-center gap-2.5 pb-5">
+            <button onclick="goToSlide(0)" id="dot-0" class="h-1 w-8 rounded-full bg-amber-400 transition-all"></button>
+            <button onclick="goToSlide(1)" id="dot-1" class="h-1 w-8 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        </div>
+
+        <!-- Cinta Inferior de Aviso Institucional (Franja oscura inferior del banner) -->
+        <div class="w-full bg-[#060b19]/90 border-t border-blue-900/50 py-3 px-4 text-center">
+            <p class="text-xs sm:text-sm font-medium text-slate-200">
+                <span class="text-amber-400 font-bold">Aviso Escolar:</span> Consulta las fechas de reinscripción, becas de manutención y convocatoria de idiomas en el Centro de Lenguas FESC.
+            </p>
         </div>
     </section>
 
-    <!-- SECCIÓN: ARMAR HORARIO INTERACTIVO -->
-    <main id="creador" class="mx-auto max-w-7xl px-6 py-12 lg:px-10 w-full flex-1">
-        <div class="mb-8 text-center lg:text-left">
-            <h2 class="text-3xl font-black text-[#0b132b]">Generador de Horarios</h2>
-            <p class="text-slate-600 mt-1">Selecciona tus asignaturas disponibles para verificar posibles empalmes.</p>
+    <!-- PESTAÑAS LATERALES FLOTANTES (Derecha, estilo accesos rápidos de la 2da foto) -->
+    <div class="hidden xl:flex flex-col gap-1.5 fixed right-0 top-1/3 z-40">
+        <a href="#tramites" class="flex items-center gap-2 bg-white text-[#0b132b] hover:bg-amber-400 border border-slate-200 shadow-md px-3.5 py-2.5 rounded-l-lg text-xs font-bold transition">
+            <span class="w-2 h-2 rounded-full bg-[#1D3FD1]"></span>
+            Becas UNAM
+        </a>
+        <a href="#campus" class="flex items-center gap-2 bg-white text-[#0b132b] hover:bg-amber-400 border border-slate-200 shadow-md px-3.5 py-2.5 rounded-l-lg text-xs font-bold transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Ubicación
+        </a>
+        <a href="#oferta" class="flex items-center gap-2 bg-white text-[#0b132b] hover:bg-amber-400 border border-slate-200 shadow-md px-3.5 py-2.5 rounded-l-lg text-xs font-bold transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Carreras
+        </a>
+    </div>
+
+    <!-- WIDGET FLOTANTE DE ORIENTACIÓN (Esquina inferior derecha) -->
+    <div id="help-widget" class="fixed bottom-4 right-4 z-50 w-72 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-[#1D3FD1] text-white px-4 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold">¿Necesitas orientación escolar?</span>
+            <button onclick="document.getElementById('help-widget').style.display='none'" class="text-white/80 hover:text-white font-bold text-sm leading-none">
+                ✕
+            </button>
         </div>
+        <div class="p-3.5 text-center bg-slate-50">
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Atención a alumnos y aspirantes de FES Cuautitlán en ventanilla digital.
+            </p>
+            <a href="{{ Route::has('login') ? route('login') : '#tramites' }}"
+               class="mt-2.5 inline-flex items-center justify-center gap-1.5 w-full rounded-lg bg-[#0b132b] hover:bg-[#1D3FD1] text-white text-xs font-bold py-2 transition">
+                Servicios Escolares
+            </a>
+        </div>
+    </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Selección de Materias -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <h3 class="font-bold text-lg text-blue-900 border-b border-slate-100 pb-3 mb-4">Catalogó de Materias</h3>
-                
-                <div class="space-y-4">
-                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 hover:border-blue-300 transition">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-sm text-slate-800">Cálculo Diferencial</span>
-                            <span class="text-xs font-semibold px-2 py-0.5 bg-blue-100 text-blue-800 rounded">07:00 - 09:00</span>
-                        </div>
-                        <p class="text-xs text-slate-500">Prof. Dr. Ricardo Morales (Lun / Mié)</p>
-                        <button onclick="toggleSubject('calc')" id="btn-calc" class="mt-3 w-full py-2 bg-[#1D3FD1] text-white text-xs font-bold rounded-lg hover:bg-blue-800 transition">
-                            + Agregar a Horario
-                        </button>
+    <!-- CONTENIDO PRINCIPAL: INFORMACIÓN GENERAL DE LA FACULTAD -->
+    <main class="w-full flex-1">
+        
+        <!-- SECCIÓN 1: TÍTULO INSTITUCIONAL + RESUMEN (Estilo encabezado centrado) -->
+        <section id="conoce" class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#1D3FD1]">Universidad Nacional Autónoma de México</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#0b132b]">
+                    Facultad de Estudios Superiores Cuautitlán
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Unidad multidisciplinaria de la UNAM dedicada a la docencia, la investigación científica y la difusión de la cultura en el norte del Valle de México, con infraestructura de vanguardia en laboratorios, centros de cómputo y bibliotecas.
+                </p>
+            </div>
+
+            <!-- Cifras Institucionales -->
+            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
+                    <span class="block text-3xl sm:text-4xl font-black text-[#1D3FD1]">17</span>
+                    <span class="mt-1 block text-xs font-bold uppercase tracking-wider text-slate-600">Licenciaturas</span>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
+                    <span class="block text-3xl sm:text-4xl font-black text-[#1D3FD1]">3</span>
+                    <span class="mt-1 block text-xs font-bold uppercase tracking-wider text-slate-600">Unidades / Campus</span>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
+                    <span class="block text-3xl sm:text-4xl font-black text-amber-500">1974</span>
+                    <span class="mt-1 block text-xs font-bold uppercase tracking-wider text-slate-600">Año de Fundación</span>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
+                    <span class="block text-3xl sm:text-4xl font-black text-[#0b132b]">SUAyED</span>
+                    <span class="mt-1 block text-xs font-bold uppercase tracking-wider text-slate-600">Modalidad Abierta y a Distancia</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: OFERTA ACADÉMICA POR ÁREAS -->
+        <section id="oferta" class="bg-white border-y border-slate-200 py-16">
+            <div class="mx-auto max-w-7xl px-6 lg:px-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#1D3FD1]">Planes de Estudio</span>
+                        <h2 class="mt-1 text-2xl sm:text-3xl font-black text-[#0b132b]">Oferta Académica</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2 md:mt-0">
+                        Programas acreditados en modalidad escolarizada y a distancia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Área 1 -->
+                    <div class="rounded-xl bg-[#F4F7FC] p-6 border border-slate-200 hover:border-[#1D3FD1] transition">
+                        <span class="inline-block rounded bg-[#1D3FD1] px-2.5 py-1 text-[11px] font-bold text-white uppercase">Área I</span>
+                        <h3 class="mt-3 text-lg font-extrabold text-[#0b132b]">Físico-Matemáticas e Ingenierías</h3>
+                        <ul class="mt-4 space-y-2 text-xs font-medium text-slate-700">
+                            <li>• Licenciatura en Informática</li>
+                            <li>• Ingeniería Mecánica Eléctrica</li>
+                            <li>• Ingeniería Industrial</li>
+                            <li>• Ingeniería en Telecomunicaciones, Sistemas y Electrónica</li>
+                            <li>• Tecnología</li>
+                        </ul>
                     </div>
 
-                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 hover:border-blue-300 transition">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-sm text-slate-800">Álgebra Lineal</span>
-                            <span class="text-xs font-semibold px-2 py-0.5 bg-amber-100 text-amber-800 rounded">09:00 - 11:00</span>
-                        </div>
-                        <p class="text-xs text-slate-500">Dra. Sofia Hernández (Mar / Jue)</p>
-                        <button onclick="toggleSubject('alg')" id="btn-alg" class="mt-3 w-full py-2 bg-[#1D3FD1] text-white text-xs font-bold rounded-lg hover:bg-blue-800 transition">
-                            + Agregar a Horario
-                        </button>
+                    <!-- Área 2 -->
+                    <div class="rounded-xl bg-[#F4F7FC] p-6 border border-slate-200 hover:border-[#1D3FD1] transition">
+                        <span class="inline-block rounded bg-blue-800 px-2.5 py-1 text-[11px] font-bold text-white uppercase">Área II</span>
+                        <h3 class="mt-3 text-lg font-extrabold text-[#0b132b]">Ciencias Biológicas, Químicas y de la Salud</h3>
+                        <ul class="mt-4 space-y-2 text-xs font-medium text-slate-700">
+                            <li>• Medicina Veterinaria y Zootecnia</li>
+                            <li>• Química Industrial</li>
+                            <li>• Química</li>
+                            <li>• Ingeniería Química</li>
+                            <li>• Ingeniería en Alimentos</li>
+                            <li>• Bioquímica Diagnóstica</li>
+                            <li>• Farmacia</li>
+                        </ul>
                     </div>
 
-                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 hover:border-blue-300 transition">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-sm text-slate-800">Estructura de Datos</span>
-                            <span class="text-xs font-semibold px-2 py-0.5 bg-blue-100 text-blue-800 rounded">11:00 - 13:00</span>
-                        </div>
-                        <p class="text-xs text-slate-500">Mtro. Carlos Mendoza (Lun / Mié)</p>
-                        <button onclick="toggleSubject('ed')" id="btn-ed" class="mt-3 w-full py-2 bg-[#1D3FD1] text-white text-xs font-bold rounded-lg hover:bg-blue-800 transition">
-                            + Agregar a Horario
-                        </button>
+                    <!-- Área 3 -->
+                    <div class="rounded-xl bg-[#F4F7FC] p-6 border border-slate-200 hover:border-[#1D3FD1] transition">
+                        <span class="inline-block rounded bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-[#0b132b] uppercase">Área III</span>
+                        <h3 class="mt-3 text-lg font-extrabold text-[#0b132b]">Ciencias Sociales y Administrativas</h3>
+                        <ul class="mt-4 space-y-2 text-xs font-medium text-slate-700">
+                            <li>• Administración</li>
+                            <li>• Contaduría</li>
+                            <li>• Informática (Enfoque Administrativo)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Área 4 -->
+                    <div class="rounded-xl bg-[#F4F7FC] p-6 border border-slate-200 hover:border-[#1D3FD1] transition">
+                        <span class="inline-block rounded bg-[#0b132b] px-2.5 py-1 text-[11px] font-bold text-amber-400 uppercase">Área IV</span>
+                        <h3 class="mt-3 text-lg font-extrabold text-[#0b132b]">Humanidades y Artes</h3>
+                        <ul class="mt-4 space-y-2 text-xs font-medium text-slate-700">
+                            <li>• Diseño y Comunicación Visual</li>
+                            <li>• Diseño y Comunicación Visual (SUAyED)</li>
+                        </ul>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Vista Previa de la Tira de Materias -->
-            <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <!-- SECCIÓN 3: NUESTROS CAMPUS -->
+        <section id="campus" class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+            <div class="mb-10 text-center md:text-left">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#1D3FD1]">Infraestructura Universitaria</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-black text-[#0b132b]">Nuestros Campus en Cuautitlán Izcalli</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="h-2 bg-[#1D3FD1]"></div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-[#1D3FD1]">Unidad Académica</span>
+                        <h3 class="text-xl font-black text-[#0b132b] mt-1">Campo Uno</h3>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Sede especializada en ciencias químicas, farmacéuticas, bioquímica diagnóstica, ingeniería en alimentos y diseño y comunicación visual.
+                        </p>
+                        <p class="mt-4 text-[11px] font-semibold text-slate-500">Av. 1º de Mayo s/n, Col. Santa María las Torres.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="h-2 bg-amber-400"></div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-amber-600">Unidad Principal</span>
+                        <h3 class="text-xl font-black text-[#0b132b] mt-1">Campo Cuatro</h3>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Alberga las licenciaturas de Informática, Ingenierías, Administración, Contaduría, Medicina Veterinaria y Zootecnia, además del Centro de Cómputo y Biblioteca Central.
+                        </p>
+                        <p class="mt-4 text-[11px] font-semibold text-slate-500">Carretera Cuautitlán-Teoloyucan Km. 2.5, San Sebastián Xhala.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="h-2 bg-[#0b132b]"></div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase text-slate-600">Extensión Académica</span>
+                        <h3 class="text-xl font-black text-[#0b132b] mt-1">Centro de Asimilación Tecnológica</h3>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Espacios dedicados a vinculación empresarial, educación continua, idiomas, talleres culturales y actividades deportivas para la comunidad estudiantil.
+                        </p>
+                        <p class="mt-4 text-[11px] font-semibold text-slate-500">Cuautitlán Izcalli, Estado de México.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ASPIRANTES, COMUNIDAD Y TRÁMITES -->
+        <section id="aspirantes" class="bg-[#0b132b] text-white py-14">
+            <div id="comunidad" class="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                 <div>
-                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
-                        <h3 class="font-bold text-lg text-blue-900">Vista Previa del Horario</h3>
-                        <span id="subject-count" class="text-xs font-bold text-slate-500">0 materias seleccionadas</span>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-center text-xs border-collapse">
-                            <thead>
-                                <tr class="bg-blue-950 text-white font-bold">
-                                    <th class="p-2 border border-slate-700">Hora</th>
-                                    <th class="p-2 border border-slate-700">Lunes</th>
-                                    <th class="p-2 border border-slate-700">Martes</th>
-                                    <th class="p-2 border border-slate-700">Miércoles</th>
-                                    <th class="p-2 border border-slate-700">Jueves</th>
-                                    <th class="p-2 border border-slate-700">Viernes</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200">
-                                <tr>
-                                    <td class="p-2 font-semibold bg-slate-100 border">07:00 - 09:00</td>
-                                    <td id="slot-lun-7" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                    <td id="slot-mie-7" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2 font-semibold bg-slate-100 border">09:00 - 11:00</td>
-                                    <td class="p-2 border">--</td>
-                                    <td id="slot-mar-9" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                    <td id="slot-jue-9" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2 font-semibold bg-slate-100 border">11:00 - 13:00</td>
-                                    <td id="slot-lun-11" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                    <td id="slot-mie-11" class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                    <td class="p-2 border">--</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end gap-3">
-                    <button onclick="clearSchedule()" class="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700 transition">
-                        Limpiar Horario
-                    </button>
-                    <button class="px-5 py-2 bg-amber-400 text-blue-950 text-xs font-bold rounded-lg hover:bg-amber-300 transition shadow">
-                        Descargar PDF / Comprobante
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- SECCIÓN EVALUACIÓN DE PROFESORES -->
-        <div id="profesores" class="mt-16">
-            <div class="mb-6">
-                <h2 class="text-3xl font-black text-[#0b132b]">Calificación de Maestros</h2>
-                <p class="text-slate-600 mt-1">Reseñas comunitarias verificadas sobre metodología de enseñanza y dificultad.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Facultad de Ingeniería</span>
-                        <span class="text-sm font-black text-amber-500">★ 4.9 / 5</span>
-                    </div>
-                    <h4 class="font-bold text-base text-slate-900">Dr. Ricardo Morales</h4>
-                    <p class="text-xs text-slate-500 mb-3">Cálculo y Álgebra</p>
-                    <p class="text-xs text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
-                        "Explica excelente las derivadas. Sus exámenes son justos y toma en cuenta la asistencia puntual."
+                    <span class="inline-block rounded bg-amber-400/20 border border-amber-400/40 px-3 py-1 text-xs font-bold text-amber-300 uppercase">
+                        Aspirantes y Comunidad
+                    </span>
+                    <h2 class="mt-3 text-2xl sm:text-3xl font-black">¿Listo para formar parte de la FES Cuautitlán?</h2>
+                    <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                        Consulta las guías de ingreso por Pase Reglamentado o Concurso de Selección UNAM, así como el acceso al sistema escolar para gestionar tus materias y trámites.
                     </p>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Facultad de Ciencias</span>
-                        <span class="text-sm font-black text-amber-500">★ 4.7 / 5</span>
+                <div id="tramites" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="rounded-xl bg-white/5 border border-white/10 p-5">
+                        <h4 class="font-bold text-amber-400 text-sm">Servicios Escolares</h4>
+                        <p class="text-xs text-slate-300 mt-1.5">Inscripciones, constancias de estudio, historial académico y titulación.</p>
                     </div>
-                    <h4 class="font-bold text-base text-slate-900">Dra. Sofía Hernández</h4>
-                    <p class="text-xs text-slate-500 mb-3">Geometría y Álgebra Lineal</p>
-                    <p class="text-xs text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
-                        "Muy clara para estructurar las tareas. Da puntos extra por participaciones espontáneas."
-                    </p>
-                </div>
-
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Facultad de Contaduría</span>
-                        <span class="text-sm font-black text-amber-500">★ 4.5 / 5</span>
+                    <div class="rounded-xl bg-white/5 border border-white/10 p-5">
+                        <h4 class="font-bold text-amber-400 text-sm">Centro de Lenguas</h4>
+                        <p class="text-xs text-slate-300 mt-1.5">Cursos de comprensión de lectura y acreditación de requisito de idioma.</p>
                     </div>
-                    <h4 class="font-bold text-base text-slate-900">Mtro. Carlos Mendoza</h4>
-                    <p class="text-xs text-slate-500 mb-3">Sistemas y Algoritmos</p>
-                    <p class="text-xs text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
-                        "Sus proyectos prácticos son extensos pero aprendes demasiado sobre bases de datos."
-                    </p>
                 </div>
             </div>
-        </div>
+        </section>
+
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-[#0b132b] text-white py-8 border-t border-blue-900/40 text-center text-xs mt-12">
-        <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p>&copy; {{ date('Y') }} Aulia UNAM. Todos los derechos reservados.</p>
-            <div class="flex gap-4 text-slate-300">
-                <a href="#" class="hover:text-amber-400">Privacidad</a>
-                <a href="#" class="hover:text-amber-400">Términos</a>
-                <a href="#" class="hover:text-amber-400">Soporte</a>
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-[#060b19] text-slate-400 py-8 border-t border-blue-950 text-xs">
+        <div class="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-bold text-white">Facultad de Estudios Superiores Cuautitlán · UNAM</p>
+                <p class="mt-0.5">&copy; {{ date('Y') }} Todos los derechos reservados. Portal Académico.</p>
+            </div>
+            <div class="flex gap-5">
+                <a href="#conoce" class="hover:text-amber-400 transition">La Facultad</a>
+                <a href="#oferta" class="hover:text-amber-400 transition">Licenciaturas</a>
+                <a href="#campus" class="hover:text-amber-400 transition">Campus</a>
+                <a href="#tramites" class="hover:text-amber-400 transition">Trámites</a>
             </div>
         </div>
     </footer>
 
-    <!-- LÓGICA DE INTERACCIÓN INTERNA -->
+    <!-- SCRIPT DEL CARRUSEL HERO -->
     <script>
-        const selected = { calc: false, alg: false, ed: false };
+        let currentSlide = 0;
+        const totalSlides = 2;
 
-        function toggleSubject(type) {
-            selected[type] = !selected[type];
-            const btn = document.getElementById(`btn-${type}`);
-            
-            if (type === 'calc') {
-                const cellLun = document.getElementById('slot-lun-7');
-                const cellMie = document.getElementById('slot-mie-7');
-                if (selected.calc) {
-                    cellLun.innerHTML = '<span class="bg-blue-600 text-white font-semibold p-1 rounded block">Cálculo</span>';
-                    cellMie.innerHTML = '<span class="bg-blue-600 text-white font-semibold p-1 rounded block">Cálculo</span>';
-                    btn.innerText = '✓ Quitar';
-                    btn.classList.replace('bg-[#1D3FD1]', 'bg-rose-600');
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === currentSlide) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('grid');
+                    dot.classList.remove('bg-white/30');
+                    dot.classList.add('bg-amber-400');
                 } else {
-                    cellLun.innerText = '--';
-                    cellMie.innerText = '--';
-                    btn.innerText = '+ Agregar a Horario';
-                    btn.classList.replace('bg-rose-600', 'bg-[#1D3FD1]');
-                }
-            } else if (type === 'alg') {
-                const cellMar = document.getElementById('slot-mar-9');
-                const cellJue = document.getElementById('slot-jue-9');
-                if (selected.alg) {
-                    cellMar.innerHTML = '<span class="bg-amber-600 text-white font-semibold p-1 rounded block">Álgebra</span>';
-                    cellJue.innerHTML = '<span class="bg-amber-600 text-white font-semibold p-1 rounded block">Álgebra</span>';
-                    btn.innerText = '✓ Quitar';
-                    btn.classList.replace('bg-[#1D3FD1]', 'bg-rose-600');
-                } else {
-                    cellMar.innerText = '--';
-                    cellJue.innerText = '--';
-                    btn.innerText = '+ Agregar a Horario';
-                    btn.classList.replace('bg-rose-600', 'bg-[#1D3FD1]');
-                }
-            } else if (type === 'ed') {
-                const cellLun = document.getElementById('slot-lun-11');
-                const cellMie = document.getElementById('slot-mie-11');
-                if (selected.ed) {
-                    cellLun.innerHTML = '<span class="bg-indigo-600 text-white font-semibold p-1 rounded block">Est. Datos</span>';
-                    cellMie.innerHTML = '<span class="bg-indigo-600 text-white font-semibold p-1 rounded block">Est. Datos</span>';
-                    btn.innerText = '✓ Quitar';
-                    btn.classList.replace('bg-[#1D3FD1]', 'bg-rose-600');
-                } else {
-                    cellLun.innerText = '--';
-                    cellMie.innerText = '--';
-                    btn.innerText = '+ Agregar a Horario';
-                    btn.classList.replace('bg-rose-600', 'bg-[#1D3FD1]');
+                    slide.classList.add('hidden');
+                    slide.classList.remove('grid');
+                    dot.classList.add('bg-white/30');
+                    dot.classList.remove('bg-amber-400');
                 }
             }
-
-            const count = Object.values(selected).filter(Boolean).length;
-            document.getElementById('subject-count').innerText = `${count} materia(s) seleccionada(s)`;
         }
 
-        function clearSchedule() {
-            ['calc', 'alg', 'ed'].forEach(type => {
-                if (selected[type]) toggleSubject(type);
-            });
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
         }
     </script>
 </body>

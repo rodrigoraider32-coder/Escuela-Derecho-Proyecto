@@ -16,26 +16,31 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name' => 'Profesor Ejemplo',
-            'email' => 'profe@escuela.com',
-            'password' => Hash::make('12345678'),
+        User::firstOrCreate(
+            ['email' => 'profe@escuela.com'],
+            ['name' => 'Profesor Ejemplo',
+            'password' => '12345678',
             'role' => 'maestro',
-        ]);
-
-        User::create([
-            'name' => 'Alumno Ejemplo',
-            'email' => 'alumno@escuela.com',
-            'password' => Hash::make('12345678'),
-            'role' => 'alumno',
-        ]);
-
-        User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@escuela.com',
-            'password' => Hash::make('12345678'),
+            'activo' => true,
             'email_verified_at' => now(),
+        ]);
+
+        User::firstOrCreate(
+            ['email' => 'alumno@escuela.com'],
+            ['name' => 'Alumno Ejemplo',
+            'password' => '12345678',
+            'role' => 'alumno',
+            'activo' => true,
+            'email_verified_at' => now(),
+        ]);
+
+        User::firstOrCreate(
+            ['email' => 'admin@escuela.com'],
+            ['name' => 'Administrador',
+            'password' => '12345678',
             'role' => 'admin',
+            'activo' => true,
+            'email_verified_at' => now(),
         ]);
     }
 }
