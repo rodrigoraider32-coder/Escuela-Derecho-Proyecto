@@ -28,11 +28,11 @@
                             </div>
                             <div>
                                 <p class="text-xs uppercase font-bold text-[#3A4A8C]">Carrera</p>
-                                <p class="font-medium text-[#0F1F5C]">{{ Auth::user()->carrera ?? 'Lic. en Informática' }}</p>
+                                <p class="font-medium text-[#0F1F5C]">{{ Auth::user()->carrera?->carrera_id ?? 'Lic. en Informática' }}</p>
                             </div>
                             <div>
                                 <p class="text-xs uppercase font-bold text-[#3A4A8C]">Matrícula</p>
-                                <p class="font-medium text-[#0F1F5C]">2026-INF-01</p>
+                                <p class="font-medium text-[#0F1F5C]">{{ Auth::user()->matricula }}</p>
                             </div>
                             <div>
                                 <p class="text-xs uppercase font-bold text-[#3A4A8C]">Semestre</p>

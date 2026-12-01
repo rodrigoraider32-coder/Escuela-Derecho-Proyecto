@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use App\Models\PadronInstitucional;
 
 class AlumnoController extends Controller
 {
@@ -68,7 +70,16 @@ class AlumnoController extends Controller
     public function destroy($id)
     {
         $usuario = User::findOrFail($id);
-        $usuario->delete();
+
+        DB::transaction(function () use ($usuario) {
+            PadronInstitucional::where('correo_institucional', $usuario->email)
+            ->when($usuario->matricula, function ($query, $matricula) {
+                $query->orWhere(['matricula' => $matricula]);
+            })
+            ->update(['cuenta_activada' => false]);
+
+            $usuario->delete();
+        });
 
         return redirect()->route('dashboard')->with('success', 'Alumno, Eliminado de la clase');
     }
