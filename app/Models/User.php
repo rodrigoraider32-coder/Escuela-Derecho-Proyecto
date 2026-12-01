@@ -29,6 +29,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'matricula',
+        'carrera_id',
         'name',
         'email',
         'password',

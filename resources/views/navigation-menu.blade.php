@@ -28,6 +28,10 @@
                         <x-nav-link :href="route('admin.revision')" :active="request()->routeIs('admin.revision')">
                             {{ __('Revisión de Calificaciones') }}
                         </x-nav-link>
+
+                        <x-nav-link :href="route('admin.padron.index')" :active="request()->routeIs('admin.padron.index')">
+                            {{ __('Padrón Institucional') }}
+                        </x-nav-link>
                     @endif
 
                     @if (auth()->user()->role === 'maestro' || auth()->user()->role === 'admin')

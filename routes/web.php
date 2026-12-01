@@ -10,9 +10,18 @@ use App\Http\Controllers\MaestroController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MateriaController;
+use App\Http\Controllers\Auth\ActivacionCuentaController;
+use App\Http\Controllers\PadronController;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/activar-cuenta', [ActivacionCuentaController::class, 'create'])
+        ->name('cuenta.activar.form');
+    Route::post('/activar-cuenta', [ActivacionCuentaController::class, 'store'])
+        ->name('cuenta.activar.store');
 });
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
@@ -51,4 +60,10 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     
     Route::resource('materias', MateriaController::class);
 
+    Route::get('/admin/padron', [PadronController::class, 'index'])->name('admin.padron.index');
+    Route::post('/admin/padron/importar', [PadronController::class, 'import'])->name('admin.padron.import');
+    Route::put('/admin/padron/{id}', [PadronController::class, 'update'])->name('admin.padron.update');
+    Route::post('/admin/personal', [AdminController::class, 'storePersonal'])->name('admin.personal.store');
 });
+
+

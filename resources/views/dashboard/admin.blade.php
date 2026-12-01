@@ -5,9 +5,25 @@
         </h2>
     </x-slot>
 
-    <div class="max-w-[720px] mx-auto py-6" x-data="{ tab: 'alumnos', openDelete: false, actionUrl: '', deleteItemName: '' }">
+    <div class="max-w-[720px] mx-auto py-6 px-4 sm:px-0" x-data="{ tab: 'alumnos', openDelete: false, openPersonal: false, actionUrl: '', deleteItemName: '' }">
+
+        @if (session('success'))
+            <div class="mb-6 p-4 bg-green-100 border border-green-400 text-green-800 rounded-xl text-sm font-medium shadow-sm">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-xl text-sm shadow-sm">
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
          
-        <!-- Vista General del Sistema -->
+        <!-- Vista General-->
         <div class="block mb-6 mx-auto border-b border-[#CFE0FF] pb-4 max-w-[400px] text-center">
             <h3 class="block w-full px-4 py-1 text-slate-800 font-bold text-lg">
                 Vista General del Sistema
@@ -31,7 +47,6 @@
             </button>
         </div>
 
-        <!-- TAB ALUMNOS -->
         <div x-show="tab === 'alumnos'" x-cloak class="relative flex flex-col w-full h-full text-slate-700 bg-white shadow-md rounded-xl bg-clip-border border border-[#CFE0FF]/50">
             <div class="relative mx-6 mt-6 overflow-hidden text-slate-700 bg-white rounded-none bg-clip-border">
                 <div class="flex items-center justify-between">
@@ -110,23 +125,21 @@
             </div>
         </div>
         
-        <!-- TAB MAESTROS -->
         <div x-show="tab === 'maestros'" x-cloak class="relative flex flex-col w-full h-full text-slate-700 bg-white shadow-md rounded-xl bg-clip-border border border-[#CFE0FF]/50">
             <div class="relative mx-6 mt-6 overflow-hidden text-slate-700 bg-white rounded-none bg-clip-border">
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-lg font-bold text-[#0F1F5C]">Directorio de Profesores</h3>
-                        <p class="text-[#3A4A8C] text-sm">Lista general de Maestros registrados</p>
+                        <p class="text-[#3A4A8C] text-sm">Lista general de Maestros y personal registrado</p>
                     </div>
                     <div class="flex flex-col gap-2 shrink-0 sm:flex-row">
-                        <!-- Ajusta esta ruta si tienes una específica para crear maestros, ej: route('maestros.create') -->
-                        <a href="#"
-                        class="flex select-none items-center gap-2 rounded-lg bg-[#1D3FD1] py-2.5 px-4 text-xs font-semibold text-white shadow-md transition-all hover:bg-[#1631A8]">
+                        <button type="button" @click="openPersonal = true"
+                            class="flex select-none items-center gap-2 rounded-lg bg-[#1D3FD1] py-2.5 px-4 text-xs font-semibold text-white shadow-md transition-all hover:bg-[#1631A8]">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
                                 <path d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"/>
                             </svg>
-                            Agregar Profesor
-                        </a>
+                            Agregar Personal
+                        </button>
                     </div>
                 </div>
             </div>
@@ -165,7 +178,7 @@
                                 </td>
                                 <td class="p-4">
                                     <div class="flex items-center justify-center gap-2">
-                                        <a href="#" class="p-2 text-[#3A4A8C] hover:text-[#1D3FD1] hover:bg-[#EAF2FF] rounded-lg transition-all">
+                                        <a href="{{ route('alumnos.edit', $maestro->id) }}" class="p-2 text-[#3A4A8C] hover:text-[#1D3FD1] hover:bg-[#EAF2FF] rounded-lg transition-all">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                             </svg>
@@ -190,8 +203,7 @@
             </div>
         </div>
 
-        <!-- MODAL DE ELIMINACIÓN -->
-        <div x-show="openDelete" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50">
+        <div x-show="openDelete" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50 p-4">
             <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 border border-[#CFE0FF]">
                 <h3 class="text-lg font-bold text-[#0F1F5C] mb-2">Confirmar Eliminación</h3>
                 <p class="text-sm text-[#3A4A8C] mb-6">
@@ -209,6 +221,59 @@
                         </button>
                     </form>
                 </div>
+            </div>
+        </div>
+
+        <div x-show="openPersonal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50 p-4">
+            <div @click.away="openPersonal = false" class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 border border-[#CFE0FF] space-y-4">
+                <div class="flex justify-between items-center border-b border-[#CFE0FF] pb-3">
+                    <h3 class="text-lg font-bold text-[#0F1F5C]">Registrar Maestro o Administrador</h3>
+                    <button type="button" @click="openPersonal = false" class="text-[#3A4A8C] hover:text-[#0F1F5C] text-xl leading-none">&times;</button>
+                </div>
+
+                <form action="{{ route('admin.personal.store') }}" method="POST" class="space-y-4">
+                    @csrf
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#3A4A8C]">Nombre Completo</label>
+                        <input type="text" name="name" required placeholder="Ej. Dr. Carlos Méndez"
+                            class="mt-1 block w-full rounded-lg border-[#CFE0FF] shadow-sm text-sm text-[#0F1F5C] focus:border-[#1D3FD1] focus:ring-[#1D3FD1]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#3A4A8C]">Correo Institucional</label>
+                        <input type="email" name="email" required placeholder="carlos.mendez@cuautitlan.unam.mx"
+                            class="mt-1 block w-full rounded-lg border-[#CFE0FF] shadow-sm text-sm text-[#0F1F5C] focus:border-[#1D3FD1] focus:ring-[#1D3FD1]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#3A4A8C]">Rol en el Sistema</label>
+                        <select name="role" required
+                            class="mt-1 block w-full rounded-lg border-[#CFE0FF] shadow-sm text-sm text-[#0F1F5C] focus:border-[#1D3FD1] focus:ring-[#1D3FD1]">
+                            <option value="maestro">Maestro</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#3A4A8C]">
+                            Contraseña <span class="normal-case font-normal text-slate-400">(opcional: si se deja vacía se genera una temporal)</span>
+                        </label>
+                        <input type="text" name="password" minlength="8" placeholder="Mínimo 8 caracteres o dejar vacío"
+                            class="mt-1 block w-full rounded-lg border-[#CFE0FF] shadow-sm text-sm text-[#0F1F5C] focus:border-[#1D3FD1] focus:ring-[#1D3FD1]">
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-3 border-t border-[#CFE0FF]">
+                        <button type="button" @click="openPersonal = false"
+                            class="px-4 py-2 text-sm font-semibold text-[#3A4A8C] bg-[#EAF2FF] rounded-lg hover:bg-[#CFE0FF] transition-all">
+                            Cancelar
+                        </button>
+                        <button type="submit"
+                            class="px-4 py-2 text-sm font-semibold text-white bg-[#1D3FD1] rounded-lg hover:bg-[#1631A8] transition-all">
+                            Crear Cuenta
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
