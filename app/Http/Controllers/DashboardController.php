@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\Ticket;
+use App\Models\PadronInstitucional;
+use App\Models\Carreras;
 
 class DashboardController extends Controller
 {
@@ -24,7 +26,11 @@ class DashboardController extends Controller
         if($user->role === 'admin'){
             $alumnos = User::where('role', 'alumno')->paginate(10);
             $maestros = User::where('role', 'maestro')->paginate(10);
-            return view('dashboard.admin', compact('alumnos', 'maestros'));
+            $padron = PadronInstitucional::with('carrera')->latest()->paginate(15);
+            $carreras = Carreras::all();
+            return view('dashboard.admin', compact('alumnos', 'maestros', 'padron', 'carreras'));
+
+
         }
 
         return abort(403, 'Tu cuenta no tiene un rol válido asignado.');

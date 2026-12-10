@@ -21,6 +21,6 @@ class Carreras extends Model
 
     public function carrera()
     {
-        return $this->hasMany(Materias::class, 'carrera_id');
+        return $this->hasMany(Materia::class, 'carrera_id');
     }
 }

@@ -30,6 +30,17 @@
                             type="password" id="password" name="password" placeholder="Dejar en blanco para mantener la actual">
                             @error('password') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                         </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Carrera</label>
+                            <select name="carrera_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm text-sm">
+                                <option value="">-- Seleccionar Carrera --</option>
+                                @foreach ($carreras as $carrera)
+                                    <option value="{{ $carrera->id }}" {{ old('carrera_id', $usuario->carrera_id ?? '') == $carrera->id ? 'selected' : '' }}>
+                                        {{ $carrera->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="flex items-center justify-end gap-2 pt-4">
                             <a href="{{ route('dashboard') }}" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">Cancelar</a>
                             <button type="submit" class="px-4 py-2 bg-slate-800 text-white rounded-md hover:bg-slate-700">Actualizar Alumno</button>

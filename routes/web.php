@@ -64,6 +64,9 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     Route::post('/admin/padron/importar', [PadronController::class, 'import'])->name('admin.padron.import');
     Route::put('/admin/padron/{id}', [PadronController::class, 'update'])->name('admin.padron.update');
     Route::post('/admin/personal', [AdminController::class, 'storePersonal'])->name('admin.personal.store');
+
+    Route::get('/admin/padron/machote', [PadronController::class, 'descargarMachote'])->name('admin.padron.machote');
+    Route::put('/admin/padron/{id}/password', [PadronController::class, 'resetPassword'])->name('admin.padron.password');
 });
 
 

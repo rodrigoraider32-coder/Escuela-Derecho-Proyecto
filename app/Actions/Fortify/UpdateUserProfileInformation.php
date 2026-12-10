@@ -17,6 +17,10 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      */
     public function update(User $user, array $input): void
     {
+        if ($user->role === 'alumno') {
+            $input['name'] = $user->name; // Prevent name change for 'alumno' role
+            $input['email'] = $user->email; // Prevent email change for 'alumno' role
+        }
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
@@ -27,6 +31,14 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             $user->updateProfilePhoto($input['photo']);
         }
 
+        if ($user->role === 'alumno') {
+            $user->forceFill([
+                'telefono' => $input['telefono'] ?? null,
+            ])->save();
+            // Skip updating name and email for 'alumno' role
+            return;
+        }
+
         if ($input['email'] !== $user->email &&
             $user instanceof MustVerifyEmail) {
             $this->updateVerifiedUser($user, $input);
@@ -34,6 +46,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             $user->forceFill([
                 'name' => $input['name'],
                 'email' => $input['email'],
+                'telefono' => $input['telefono'] ?? null,
             ])->save();
         }
     }

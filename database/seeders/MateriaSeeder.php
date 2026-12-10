@@ -29,5 +29,9 @@ class MateriaSeeder extends Seeder
             ['nombre' => 'Bases de Datos',
             'creditos' => 8,    
         ]);
+        
+        $carrera2 = Carreras::firstOrCreate(
+            ['id' => 2],
+            ['nombre' => 'Licenciatura en Informática', 'code' => 'LI-001']);
     }
 }

@@ -29,7 +29,9 @@
                             <select name="materia_id" id="materia_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
                                 <option value="">-- Selecciona una materia --</option>
                                 @foreach($materias as $materia)
-                                    <option value="{{ $materia->id }}">{{ $materia->nombre }} ({{ $materia->code }})</option>
+                                    <option value="{{ $materia->id }}">
+                                        {{ $materia->nombre }} ({{ $materia->code ?? $materia->id }})
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
