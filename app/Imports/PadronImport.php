@@ -5,39 +5,60 @@ namespace App\Imports;
 use App\Models\PadronInstitucional;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Maatwebsite\Excel\Concerns\WithUpserts;
 use Maatwebsite\Excel\Concerns\WithValidation;
 
-class PadronImport implements ToModel, WithHeadingRow, WithUpserts, WithValidation
+class PadronImport implements ToModel, WithHeadingRow, WithUpserts, WithValidation, WithMultipleSheets
 {
-    /**
-    * @param array $row
-    *
-    * @return \Illuminate\Database\Eloquent\Model|null
-    */
+    protected ?int $carrerasPorDefecto;
 
-    public function prepareForValidation($data, $index)
+    public function __construct(?int $carrerasPorDefecto = null)
     {
-        if(isset($data['matricula'])) {
-            $data['matricula'] = trim((string)$data['matricula']);
+        $this->carrerasPorDefecto = $carrerasPorDefecto;
+    }
+
+    public function sheets(): array
+    {
+        return [
+            0 => $this,
+        ];
+    }
+
+    public function prepareForValidation(array $data, int $index): array
+    {
+        if (isset($data['matricula'])) {
+            $data['matricula'] = trim((string) $data['matricula']);
+        }
+
+        if (!empty($data['carrera_id'])) {
+            $idExtraido = (int) trim(explode('-', (string) $data['carrera_id'])[0]);
+            $data['carrera_id'] = $idExtraido > 0 ? $idExtraido : null;
+        } elseif ($this->carrerasPorDefecto) {
+            $data['carrera_id'] = $this->carrerasPorDefecto;
+        } else {
+            $data['carrera_id'] = null;
         }
 
         return $data;
     }
 
-    public function model(array $row)
+    /**
+     * @param array<string, mixed> $row
+     */
+    public function model(array $row): PadronInstitucional
     {
         return new PadronInstitucional([
-            'matricula'            => trim((string)$row['matricula']),
-            'curp'                 => strtoupper(trim($row['curp'])),
-            'nombre_completo'      => trim($row['nombre_completo']),
-            'correo_institucional' => strtolower(trim($row['correo_institucional'])),
+            'matricula'            => trim((string) $row['matricula']),
+            'curp'                 => strtoupper(trim((string) $row['curp'])),
+            'nombre_completo'      => trim((string) $row['nombre_completo']),
+            'correo_institucional' => strtolower(trim((string) $row['correo_institucional'])),
             'carrera_id'           => $row['carrera_id'] ?? null,
             'cuenta_activada'      => false,
         ]);
     }
 
-    public function uniqueBy()
+    public function uniqueBy(): array
     {
         return ['matricula'];
     }

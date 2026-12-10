@@ -8,20 +8,23 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\PadronInstitucional;
+use App\Models\Carreras;
 
 class AlumnoController extends Controller
 {
     public function create()
     {
-        return view('alumnos.create');
+        $carreras = \App\Models\Carreras::all();
+        return view('alumnos.create', compact('carreras'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            'name'          => 'required|string|max:255',
+            'email'         => 'required|string|email|max:255|unique:users',
+            'password'      => 'required|string|min:8|confirmed',
+            'carrera_id'    => 'nullable|exists:carreras,id',
         ]);
 
         User::create([
@@ -42,7 +45,8 @@ class AlumnoController extends Controller
     public function edit($id)
     {
         $usuario = User::findOrFail($id);
-        return view('alumnos.edit', compact('usuario'));
+        $carreras = \App\Models\Carreras::all();
+        return view('alumnos.edit', compact('usuario', 'carreras'));
     }
 
     public function update(Request $request, $id)
@@ -57,6 +61,7 @@ class AlumnoController extends Controller
 
         $usuario->name = $request->name;
         $usuario->email = $request->email;
+        $usuario->carrera_id = $request->carrera_id;
 
         if($request->filled('password')){
             $usuario->password = Hash::make($request->password);

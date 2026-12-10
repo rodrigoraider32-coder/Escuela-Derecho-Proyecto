@@ -8,6 +8,9 @@ use App\Imports\PadronImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Maatwebsite\Excel\Validators\ValidationException;
 use App\Models\Carreras;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use App\Exports\PadronMachoteExport;
 
 class PadronController extends Controller
 {
@@ -23,10 +26,11 @@ class PadronController extends Controller
     {
         $request->validate([
             'archivo_excel' => ['required','file','mimes:xlsx,csv', 'max:5120'],
+            'carrera_id' => ['required', 'exists:carreras,id'],
         ]);
 
         try {
-            Excel::import(new PadronImport, $request->file('archivo_excel'));
+            Excel::import(new PadronImport($request->carrera_id), $request->file('archivo_excel'));
 
             return back()->with('success', 'El padrón institucional se ha importado correctamente.');
         } catch (ValidationException $e) {
@@ -65,5 +69,38 @@ class PadronController extends Controller
         ]);
 
         return back()->with('success', 'Registro actualizado correctamente.');
+    }
+
+    public function descargarMachote(){
+
+        return Excel::download(new PadronMachoteExport, 'machote_padron_institucional.xlsx');
+
+    }
+
+    public function resetPassword(Request $request, $id)
+    {
+        $registro = PadronInstitucional::findOrFail($id);
+
+        if (!$registro->cuenta_activada) {
+            return back()->withErrors(['error' => 'No se puede restablecer la contraseña porque la cuenta no ha sido activada.']);
+        }
+
+        $validated = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $usuario = User::where('matricula', $registro->matricula)
+            ->orWhere('email', $registro->correo_institucional)        
+            ->first();
+
+        if (!$usuario) {
+            return back()->withErrors(['error' => 'No se encontró un usuario asociado a este registro.']);
+        }
+
+        $usuario->update([
+            'password' => Hash::make($validated['password'])
+        ]);
+
+        return back()->with('success', 'La contraseña del usuario ha sido restablecida correctamente.');
     }
 }

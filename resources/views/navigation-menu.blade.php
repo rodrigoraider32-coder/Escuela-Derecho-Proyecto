@@ -29,9 +29,9 @@
                             {{ __('Revisión de Calificaciones') }}
                         </x-nav-link>
 
-                        <x-nav-link :href="route('admin.padron.index')" :active="request()->routeIs('admin.padron.index')">
-                            {{ __('Padrón Institucional') }}
-                        </x-nav-link>
+                        <!-- <x-nav-link :href="route('admin.padron.index')" :active="request()->routeIs('admin.padron.index')">
+                            {{ __('Soporte Usuarios') }}
+                        </x-nav-link> -->
                     @endif
 
                     @if (auth()->user()->role === 'maestro' || auth()->user()->role === 'admin')

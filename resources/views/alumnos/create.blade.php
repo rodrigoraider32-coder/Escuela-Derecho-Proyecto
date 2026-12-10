@@ -41,6 +41,18 @@
                         type="password" id="confirm-password" name="password_confirmation" required placeholder="********">
                     </div>
 
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Carrera</label>
+                        <select name="carrera_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm text-sm">
+                            <option value="">-- Seleccionar Carrera --</option>
+                            @foreach ($carreras as $carrera)
+                                <option value="{{ $carrera->id }}" {{ old('carrera_id', $usuario->carrera_id ?? '') == $carrera->id ? 'selected' : '' }}>
+                                    {{ $carrera->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <div class="flex items-center justify-end gap-3 pt-4 border-t border-[#CFE0FF]">
                         <a href="{{ route('dashboard') }}" class="px-4 py-2 text-xs font-semibold text-[#3A4A8C] bg-[#EAF2FF] rounded-xl hover:bg-[#CFE0FF] transition-colors">
                             Cancelar
